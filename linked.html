@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Linked List Algorithms - Q&A</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <link rel="stylesheet" href="linked.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Linked List Algorithms</h1>
+            <p>Master the fundamental linked list operations with detailed explanations and optimized solutions</p>
+        </div>
+
+        <div class="stats">
+            <div class="stats-item">
+                <div class="stats-number">8</div>
+                <div>Problems</div>
+            </div>
+            <div class="stats-item">
+                <div class="stats-number">💻</div>
+                <div>Code Examples</div>
+            </div>
+            <div class="stats-item">
+                <div class="stats-number">📊</div>
+                <div>Time Complexity</div>
+            </div>
+        </div>
+
+        <div class="qa-grid">
+            <!-- Question 1: Reverse a Linked List -->
+<div class="qa-card">
+  <div class="question">
+    Reverse a Linked List
+    <button class="toggle-btn" onclick="toggleAnswer(this)">&nbsp;▼</button>
+  </div>
+  <div class="answer-content">
+    <div class="answer">
+      Reverse the direction of pointers in a linked list.  
+      Solve iteratively by maintaining three pointers: <b>previous</b>, <b>current</b>, and <b>next</b>.
+    </div>
+
+    <!-- Python -->
+    <div class="code-container">
+      <div class="language-label">Python</div>
+      <pre><code class="language-python">def reverseList(head):
+    prev = None
+    current = head
+    
+    while current:
+        next_temp = current.next
+        current.next = prev
+        prev = current
+        current = next_temp
+    
+    return prev</code></pre>
+    </div>
+
+    <!-- JavaScript -->
+    <div class="code-container">
+      <div class="language-label">JavaScript</div>
+      <pre><code class="language-js">function reverseList(head) {
+    let prev = null;
+    let current = head;
+
+    while (current) {
+        let nextTemp = current.next;
+        current.next = prev;
+        prev = current;
+        current = nextTemp;
+    }
+    return prev;
+}</code></pre>
+    </div>
+
+    <!-- C++ -->
+    <div class="code-container">
+      <div class="language-label">C++</div>
+      <pre><code class="language-cpp">ListNode* reverseList(ListNode* head) {
+    ListNode* prev = nullptr;
+    ListNode* current = head;
+    
+    while (current) {
+        ListNode* nextTemp = current->next;
+        current->next = prev;
+        prev = current;
+        current = nextTemp;
+    }
+    return prev;
+}</code></pre>
+    </div>
+
+    <!-- Java -->
+    <div class="code-container">
+      <div class="language-label">Java</div>
+      <pre><code class="language-java">public ListNode reverseList(ListNode head) {
+    ListNode prev = null;
+    ListNode current = head;
+
+    while (current != null) {
+        ListNode nextTemp = current.next;
+        current.next = prev;
+        prev = current;
+        current = nextTemp;
+    }
+    return prev;
+}</code></pre>
+    </div>
+
+    <div class="complexity">⏱ Time: O(n) | 🛑 Space: O(1)</div>
+  </div>
+</div> 
+
+
+            <!-- Question 2: Detect Cycle (Floyd's Algorithm) -->
+<div class="qa-card">
+  <div class="question">
+    Detect cycle in a linked list (Floyd's algorithm)
+    <button class="toggle-btn" onclick="toggleAnswer(this)">▼</button>
+  </div>
+  <div class="answer-content">
+    <div class="answer">
+      Use two pointers moving at different speeds. If there's a cycle, the fast pointer will eventually meet the slow pointer.
+    </div>
+
+    <!-- Python -->
+    <div class="code-container">
+      <div class="language-label">Python</div>
+      <pre><code class="language-python">def hasCycle(head):
+    if not head or not head.next:
+        return False
+    
+    slow = head
+    fast = head.next
+    
+    while slow != fast:
+        if not fast or not fast.next:
+            return False
+        slow = slow.next
+        fast = fast.next.next
+    
+    return True</code></pre>
+    </div>
+
+    <!-- JavaScript -->
+    <div class="code-container">
+      <div class="language-label">JavaScript</div>
+      <pre><code class="language-js">function hasCycle(head) {
+    if (!head || !head.next) return false;
+
+    let slow = head;
+    let fast = head.next;
+
+    while (slow !== fast) {
+        if (!fast || !fast.next) return false;
+        slow = slow.next;
+        fast = fast.next.next;
+    }
+    return true;
+}</code></pre>
+    </div>
+
+    <!-- C++ -->
+    <div class="code-container">
+      <div class="language-label">C++</div>
+      <pre><code class="language-cpp">bool hasCycle(ListNode* head) {
+    if (!head || !head->next) return false;
+
+    ListNode* slow = head;
+    ListNode* fast = head->next;
+
+    while (slow != fast) {
+        if (!fast || !fast->next) return false;
+        slow = slow->next;
+        fast = fast->next->next;
+    }
+    return true;
+}</code></pre>
+    </div>
+
+    <!-- Java -->
+    <div class="code-container">
+      <div class="language-label">Java</div>
+      <pre><code class="language-java">public boolean hasCycle(ListNode head) {
+    if (head == null || head.next == null) return false;
+
+    ListNode slow = head;
+    ListNode fast = head.next;
+
+    while (slow != fast) {
+        if (fast == null || fast.next == null) return false;
+        slow = slow.next;
+        fast = fast.next.next;
+    }
+    return true;
+}</code></pre>
+    </div>
+
+    <div class="complexity">⏱ Time: O(n) | 🛑 Space: O(1)</div>
+  </div>
+</div>
+
+
+            <!-- Question 3: Merge Two Sorted Lists -->
+            <div class="qa-card">
+                <div class="question">
+                    Merge two sorted linked lists
+                    <button class="toggle-btn" onclick="toggleAnswer(this)">▼</button>
+                </div>
+                <div class="answer-content">
+                    <div class="answer">
+                        Compare nodes from both lists and create a new sorted list by selecting the smaller value at each step.
+                    </div>
+                    <div class="code-container">
+                        <div class="language-label">Python</div>
+                        <pre><code class="language-python">def mergeTwoLists(list1, list2):
+    dummy = ListNode(0)
+    current = dummy
+    
+    while list1 and list2:
+        if list1.val <= list2.val:
+            current.next = list1
+            list1 = list1.next
+        else:
+            current.next = list2
+            list2 = list2.next
+        current = current.next
+    
+    # Attach remaining nodes
+    current.next = list1 or list2
+    return dummy.next</code></pre>
+                    </div>
+                    <div class="complexity">Time: O(m + n) | Space: O(1)</div>
+                </div>
+            </div>
+
+            <!-- Question 4: Find Middle of Linked List -->
+            <div class="qa-card">
+                <div class="question">
+                    Find the middle of a linked list
+                    <button class="toggle-btn" onclick="toggleAnswer(this)">▼</button>
+                </div>
+                <div class="answer-content">
+                    <div class="answer">
+                        Use the two-pointer technique where slow moves one step and fast moves two steps. When fast reaches the end, slow will be at the middle.
+                    </div>
+                    <div class="code-container">
+                        <div class="language-label">Python</div>
+                        <pre><code class="language-python">def findMiddle(head):
+    if not head:
+        return None
+    
+    slow = head
+    fast = head
+    
+    while fast and fast.next:
+        slow = slow.next
+        fast = fast.next.next
+    
+    return slow  # slow is at the middle</code></pre>
+                    </div>
+                    <div class="complexity">Time: O(n) | Space: O(1)</div>
+                </div>
+            </div>
+
+            <!-- Question 5: Remove Nth Node from End -->
+            <div class="qa-card">
+                <div class="question">
+                    Remove nth node from the end
+                    <button class="toggle-btn" onclick="toggleAnswer(this)">▼</button>
+                </div>
+                <div class="answer-content">
+                    <div class="answer">
+                        Use two pointers with n+1 gap between them. When the first pointer reaches the end, the second pointer will be just before the node to be removed.
+                    </div>
+                    <div class="code-container">
+                        <div class="language-label">Python</div>
+                        <pre><code class="language-python">def removeNthFromEnd(head, n):
+    dummy = ListNode(0)
+    dummy.next = head
+    first = dummy
+    second = dummy
+    
+    # Move first pointer n+1 steps ahead
+    for _ in range(n + 1):
+        first = first.next
+    
+    # Move both pointers until first reaches end
+    while first:
+        first = first.next
+        second = second.next
+    
+    # Remove the nth node from end
+    second.next = second.next.next
+    return dummy.next</code></pre>
+                    </div>
+                    <div class="complexity">Time: O(n) | Space: O(1)</div>
+                </div>
+            </div>
+
+            <!-- Question 6: Add Two Numbers -->
+            <div class="qa-card">
+                <div class="question">
+                    Add two numbers represented by linked lists
+                    <button class="toggle-btn" onclick="toggleAnswer(this)">▼</button>
+                </div>
+                <div class="answer-content">
+                    <div class="answer">
+                        Add corresponding digits from both lists, handling carry-over. Create a new linked list for the result.
+                    </div>
+                    <div class="code-container">
+                        <div class="language-label">Python</div>
+                        <pre><code class="language-python">def addTwoNumbers(l1, l2):
+    dummy = ListNode(0)
+    current = dummy
+    carry = 0
+    
+    while l1 or l2 or carry:
+        val1 = l1.val if l1 else 0
+        val2 = l2.val if l2 else 0
+        
+        total = val1 + val2 + carry
+        carry = total // 10
+        digit = total % 10
+        
+        current.next = ListNode(digit)
+        current = current.next
+        
+        l1 = l1.next if l1 else None
+        l2 = l2.next if l2 else None
+    
+    return dummy.next</code></pre>
+                    </div>
+                    <div class="complexity">Time: O(max(m, n)) | Space: O(max(m, n))</div>
+                </div>
+            </div>
+
+            <!-- Question 7: Flatten Multilevel Linked List -->
+            <div class="qa-card">
+                <div class="question">
+                    Flatten a multilevel linked list
+                    <button class="toggle-btn" onclick="toggleAnswer(this)">▼</button>
+                </div>
+                <div class="answer-content">
+                    <div class="answer">
+                        Use a stack to handle child nodes. When encountering a child, push the next node to stack and connect the child to the current path.
+                    </div>
+                    <div class="code-container">
+                        <div class="language-label">Python</div>
+                        <pre><code class="language-python">def flatten(head):
+    if not head:
+        return head
+    
+    stack = []
+    current = head
+    
+    while current:
+        if current.child:
+            # If there's a next node, save it for later
+            if current.next:
+                stack.append(current.next)
+            
+            # Connect child to current path
+            current.next = current.child
+            current.child.prev = current
+            current.child = None
+        
+        # If no next node but stack has nodes, pop from stack
+        if not current.next and stack:
+            next_node = stack.pop()
+            current.next = next_node
+            next_node.prev = current
+        
+        current = current.next
+    
+    return head</code></pre>
+                    </div>
+                    <div class="complexity">Time: O(n) | Space: O(d) where d is max depth</div>
+                </div>
+            </div>
+
+            <!-- Question 8: Check if Palindrome -->
+            <div class="qa-card">
+                <div class="question">
+                    Check if linked list is palindrome
+                    <button class="toggle-btn" onclick="toggleAnswer(this)">▼</button>
+                </div>
+                <div class="answer-content">
+                    <div class="answer">
+                        Find the middle, reverse the second half, then compare the first half with the reversed second half.
+                    </div>
+                    <div class="code-container">
+                        <div class="language-label">Python</div>
+                        <pre><code class="language-python">def isPalindrome(head):
+    if not head or not head.next:
+        return True
+    
+    # Find the middle
+    slow = fast = head
+    while fast and fast.next:
+        slow = slow.next
+        fast = fast.next.next
+    
+    # Reverse second half
+    def reverse(node):
+        prev = None
+        while node:
+            next_temp = node.next
+            node.next = prev
+            prev = node
+            node = next_temp
+        return prev
+    
+    second_half = reverse(slow)
+    
+    # Compare both halves
+    first_half = head
+    while second_half:
+        if first_half.val != second_half.val:
+            return False
+        first_half = first_half.next
+        second_half = second_half.next
+    
+    return True</code></pre>
+                    </div>
+                    <div class="complexity">Time: O(n) | Space: O(1)</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="linked.js"></script>
+
+</body>
+</html>
